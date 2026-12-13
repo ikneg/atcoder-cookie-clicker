@@ -1,4 +1,4 @@
-# AtCoder Boost 🍪
+# AtCoder Boost 🍪(AI Slop)
 
 AtCoderで初めて正解した問題に応じて、Steam版 Cookie Clicker の毎秒生産量（CpS）が一定時間増えるローカルMODです。例えば、diff 100 の初ACで **15分間、通常の4倍** になります。
 
