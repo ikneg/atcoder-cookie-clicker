@@ -1,0 +1,12 @@
+{
+  "Name": "AtCoder Boost",
+  "ID": "AtCoderBoost",
+  "Author": "Codex",
+  "Description": "First AC boosts with selectable AtCoder ID (requires internet).",
+  "ModVersion": 1.1,
+  "GameVersion": 2.053,
+  "Date": "13/12/2026",
+  "Dependencies": [],
+  "Disabled": 1,
+  "AllowSteamAchievs": 0
+}
