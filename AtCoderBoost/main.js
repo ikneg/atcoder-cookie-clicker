@@ -18,6 +18,8 @@ Game.registerMod('AtCoderBoost', {init() {
   function select(id) {
     const state = JSON.parse(localStorage.getItem(key(id))) ||
       {start:now(), from:0, seen:{}, days:{}, extra:0, ms:0}
+    // Older saves only recorded the accumulated boost.
+    state.combo ??= state.ms > 0 ? 1 : 0
     localStorage.setItem(key(id), JSON.stringify(state))
     localStorage.setItem(selected,id)
     user = id
@@ -40,6 +42,7 @@ Game.registerMod('AtCoderBoost', {init() {
       s.ms = Math.max(0,s.ms-(t-last))
       if (!s.ms) {
         s.extra = 0
+        s.combo = 0
         Game.recalculateGains = 1
       }
       if (!s.ms || t-saved >= 1000) flush()
@@ -88,7 +91,8 @@ Game.registerMod('AtCoderBoost', {init() {
     if (!user) { hud.textContent = 'AtCoder Boost  [IDを設定]'; return }
     const n = Math.ceil(s.ms/1000)
     const count = (s.days[monday(day(now()))] || []).length
-    const line = user+' ×'+mult()+'  残り '+Math.floor(n/60)+'分'+n%60+'秒\n今週 '+count+'日  '+status+'  [ID変更]'
+    const line = user+' ×'+mult()+'  残り '+Math.floor(n/60)+'分'+n%60+'秒\n'+
+      s.combo+'コンボ  次のボーナスまであと'+(5-s.combo%5)+'問\n今週 '+count+'日  '+status+'  [ID変更]'
     if (hud.textContent !== line) hud.textContent = line
   })
 
@@ -149,7 +153,10 @@ Game.registerMod('AtCoderBoost', {init() {
         const raw = models[p]?.difficulty
         const diff = Number.isFinite(raw) ?
           Math.round(raw < 400 ? 400*Math.exp(raw/400-1) : raw) : 0
-        next.extra += 50+diff
+        next.combo++
+        const bonus = next.combo % 5 === 0
+        next.extra += (50+diff)*next.combo*(bonus ? 2 : 1)
+        if (bonus) next.ms += 600000
         next.ms += 300000+6000*diff
         if (fresh && days.length === 1) next.ms += 300000
       }
